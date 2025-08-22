@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Umme Kulsum | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Umme Kulsum – Developer & Learner." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfG8G4J6dkhOCi/hTyTX0bYl1eZq9VHtV6nRvWmvMRd/1E8l5H0e6zWw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicons@1.8.0/css/devicons.min.css">
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #121826;
+      --text: #e6eaf2;
+      --muted: #a9b1c6;
+      --brand: #6ee7ff;
+      --accent: #a78bfa;
+      --ring: rgba(110,231,255,0.35);
+      --card: #0f1422;
+      --border: #1f2a44;
+    }
+    .light {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --text: #0b1220;
+      --muted: #475569;
+      --brand: #0ea5e9;
+      --accent: #7c3aed;
+      --ring: rgba(14,165,233,.2);
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    
+    /* Nav */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(15,20,34,.7);backdrop-filter:saturate(150%) blur(10px);border-bottom:1px solid var(--border)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+    .brand-badge{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--accent));color:#0b0e14;font-weight:900}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{padding:8px 10px;border-radius:10px;color:var(--muted)}
+    .nav-links a.active,.nav-links a:hover{color:var(--text);background:rgba(110,231,255,.08)}
+    .theme-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);padding:8px 12px;border-radius:12px;cursor:pointer}
+    
+    /* Hero */
+    .hero{padding:80px 0 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:13px}
+    h1{font-size:44px;margin:16px 0 10px;line-height:1.1}
+    .subtitle{color:var(--muted);font-size:16px;max-width:70ch}
+    .cta{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+    .btn{padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-weight:600}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--accent));color:#0b0e14;border:none}
+    .profile{border-radius:16px;border:1px solid var(--border);background:var(--card);padding:14px}
+    .profile img{border-radius:12px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+    .stat{border:1px solid var(--border);background:var(--card);padding:14px;border-radius:12px;text-align:center}
+    .stat .k{font-size:22px;font-weight:800}
+   
+    /* Section */
+    section{padding:60px 0;border-top:1px solid var(--border)}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    h2{font-size:28px;margin:0}
+    
+    /* About */
+    .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    .card{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:18px}
+    .stack-list{display:flex;flex-wrap:wrap;gap:10px}
+    .pill{border:1px dashed var(--border);padding:8px 10px;border-radius:999px;font-size:14px;color:var(--muted)}
+    
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{display:flex;flex-direction:column;gap:10px;border:1px solid var(--border);background:var(--card);border-radius:16px;padding:16px}
+    .project h3{margin:0;font-size:18px}
+    .project .tags{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted)}
+    .project .actions{display:flex;gap:10px;margin-top:auto}
+    
+    /* Achievements */
+    .ach-list{display:grid;gap:12px}
+    .ach{border:1px solid var(--border);background:var(--card);border-radius:12px;padding:14px}
+    
+    /* Education */
+    .edu{display:grid;gap:12px}
+    .edu-item{border:1px solid var(--border);background:var(--card);border-radius:12px;padding:14px;display:grid;grid-template-columns:auto 1fr;gap:14px}
+    .edu-year{font-weight:800;opacity:.8}
+   
+    /* Contact */
+    form{display:grid;gap:10px}
+    input, textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text)}
+    textarea{min-height:120px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .socials{display:flex;gap:14px;flex-wrap:wrap}
+    .footer{padding:30px 0;color:var(--muted);text-align:center}
+   
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .about-grid{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr 1fr}
+      .stats{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 640px){
+      .nav-links{display:none}
+      .projects{grid-template-columns:1fr}
+      h1{font-size:36px}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><span class="brand-badge"><i class="fa-solid fa-code"></i></span> <span>Umme Kulsum</span></div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Certifications</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <button id="themeBtn" class="theme-btn" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>  <!-- HERO -->  <header class="container hero">
+    <div>
+      <span class="chip"><i class="fa-solid fa-sparkles"></i> Portfolio</span>
+      <h1>Hi, I'm <span style="background:linear-gradient(135deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent">Umme Kulsum</span></h1>
+      <p class="subtitle"><strong>Software Engineer</strong> | <strong>Full Stack Development</strong> | <strong>AI Enthusiast</strong>.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:umme03474@gmail.com"><i class="fa-solid fa-paper-plane"></i> Hire Me</a>
+        <a class="btn" href="Resume.pdf" target="_blank" rel="noreferrer"><i class="fa-regular fa-file-lines"></i> View Resume</a>
+      </div>
+      
+
+    
+    <div class="profile">
+      <!-- Replace with your photo -->
+      <img src="photo.jpg" alt="Umme Kulsum" />
+    </div>
+
+
+ 
+
+
+</header>  
+<!-- ABOUT -->  
+<section id="about">
+  <div class="container">
+    <div class="section-title"><h2>About Me</h2></div>
+    <div class="about-grid">
+
+      <!-- About Card -->
+      <div class="card">
+        <p>
+          I’m <strong>Umme Kulsum</strong>, a passionate Computer Science Engineering student with a strong foundation in 
+          <strong>Web Development</strong>, <strong>Python Programming</strong>, and <strong>Data Analytics</strong>. 
+          I enjoy learning new technologies and applying them to solve real-world challenges through creative and efficient solutions.
+        </p>
+        <p>
+          With a <strong>CGPA of 9.54</strong>, I have consistently balanced academics with hands-on projects. 
+          I believe in continuous growth, teamwork, and using technology to make a meaningful impact.
+        </p>
+        <ul>
+          <li><strong>Location:</strong> Hassan, Karnataka</li>
+          <li><strong>Strengths:</strong> Quick Learner · Problem Solving · Adaptability</li>
+        </ul>
+      </div>
+
+
+
+
+
+      <!-- Career Highlights Card -->
+      <div class="card">
+        <h3 style="margin-top:0">Career Highlights</h3>
+        <ul style="list-style: none; padding-left: 0; margin: 0;">
+          <li style="margin-bottom: 12px;">
+            <strong>Varcons Internship (2023):</strong> Full Stack Web Development (HTML, CSS, JS).
+          </li>
+          <li style="margin-bottom: 12px;">
+            <strong>ISRO Internship (2024):</strong> Worked on monitoring & automation of satellite device.
+          </li>
+          <li style="margin-bottom: 12px;">
+            <strong>RoMan Technologies Internship:</strong> Contributed to software development projects, 
+            gaining industry exposure and strengthening practical programming skills.
+          </li>
+          <li>
+            <strong>ExcelR Data Analytics (2025):</strong> Certified in SQL, Tableau, Power BI & Python.
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+  </section>  <!-- SKILLS -->  <section id="skills">
+    <div class="container">
+      <div class="section-title"><h2>Tech Stack</h2></div>
+      <div class="stack-list">
+        <span class="pill"><i class="devicons devicons-html5"></i> HTML5</span>
+        <span class="pill"><i class="devicons devicons-css3"></i> CSS3</span>
+        <span class="pill"><i class="devicons devicons-javascript"></i> JavaScript</span>
+        <span class="pill"><i class="devicons devicons-python"></i> Python</span>
+        
+        <span class="pill"><i class="devicons devicons-mysql"></i> MySQL</span>
+        <span class="pill"><i class="devicons devicons-aws"></i> PowerBI</span>
+        <span class="pill"><i class="devicons devicons-bootstrap"></i> Tableau</span>
+        
+      </div>
+    </div>
+
+
+  
+
+
+
+
+
+    </section>  
+<!-- PROJECTS -->  
+<section id="projects">
+  <div class="container">
+    <div class="section-title"><h2>Projects</h2></div>
+    <div class="projects">
+
+      <!-- Project 1 -->
+      <article class="project">
+        <h3>Face Emotion Recognition</h3>
+        <p>A real-time system for detecting and classifying facial emotions using image processing techniques, OpenCV, and deep learning models.</p>
+        <div class="tags"><span>Python</span><span>OpenCV</span><span>Deep Learning</span></div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project">
+        <h3>Monitoring & Control of Up-Converter Device</h3>
+        <p>Python-based system to monitor and control the BMCU87 device via TCP/IP, developed during ISRO internship for satellite communication support.</p>
+        <div class="tags"><span>Python</span><span>TCP/IP</span><span>Automation</span></div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project">
+        <h3>Medical Recommendation System</h3>
+        <p>A health recommendation tool that suggests medicines, workouts, and diets based on symptoms, with disease detection capability.</p>
+        <div class="tags"><span>Python</span><span>Flask</span><span>Healthcare</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+  
+
+
+</section>  
+<!-- CERTIFICATIONS -->  
+<section id="certifications">
+  <div class="container">
+    <div class="section-title"><h2>Certifications & Training</h2></div>
+    <div class="ach-list">
+
+      <div class="ach">
+        <strong>ExcelR – Data Analytics (Apr 2025 – Sep 2025):</strong>  
+        Completed training in Excel, SQL, Python, Tableau, Power BI, and Big Data fundamentals. Worked on projects involving data cleaning, statistical analysis, and interactive dashboards.
+      </div>
+
+      <div class="ach">
+        <strong>ICT Academy – Python Web Development (Nov 2024 – Dec 2024):</strong>  
+        Gained expertise in Python programming, web frameworks, and application development, along with teamwork and communication skills.
+      </div>
+
+      <div class="ach">
+        <strong>IBM CEP – Automating Configuration Management with Ansible (Apr 2025):</strong>  
+        Successfully completed training on automating configuration management across environments using Ansible, issued by IBM Technology Expert Labs.
+      </div>
+
+      <div class="ach">
+        <strong>Soft Skills & Microsoft Office Training (Oct 2022):</strong>  
+        Developed professional skills such as communication, teamwork, and workplace collaboration through hands-on sessions.
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+  </section>  <!-- EDUCATION -->  <section id="education">
+    <div class="container">
+      <div class="section-title"><h2>Education</h2></div>
+      <div class="edu">
+        <div class="edu-item">
+          <div class="edu-year">2021 – 2025</div>
+          <div>
+            <strong>B.E. in Computer Science & Engineering</strong><br/>
+            Rajeev Institute of Technology, Hassan — CGPA: 9.54
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+  
+
+
+
+
+
+
+
+    </section>  
+<!-- CONTACT -->  
+<section id="contact">
+  <div class="container">
+    <div class="section-title"><h2>Get In Touch</h2></div>
+
+    <!-- Working Formspree Contact Form -->
+    <form action="https://formspree.io/f/mdkdrqrg" method="POST">
+      <div class="grid-2">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="_replyto" placeholder="Email Address" required>
+      </div>
+      <input type="text" name="subject" placeholder="Subject">
+      <textarea name="message" placeholder="Message" required></textarea>
+      <button class="btn primary" type="submit">Send Message</button>
+    </form>
+
+    <div style="height:12px"></div>
+
+    <!-- Social Links -->
+    <div class="socials">
+      <a class="btn" href="https://github.com/UmmeKulsum107" target="_blank" rel="noreferrer">
+        <i class="fa-brands fa-github"></i> GitHub
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/umme-kulsum-390b91318" target="_blank" rel="noreferrer">
+        <i class="fa-brands fa-linkedin"></i> LinkedIn
+      </a>
+      <a class="btn" href="mailto:umme03474@gmail.com">
+        <i class="fa-regular fa-envelope"></i> Email
+      </a>
+    </div>
+  </div>
+</section>
+
+
+  </section>  <footer class="footer">
+    <div class="container">Made with ❤ by Umme Kulsum · © <span id="year"></span></div>
+  </footer>  <script>
+    // Theme toggle
+    const themeBtn = document.getElementById('themeBtn');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('pref-theme');
+    if(saved === 'light'){ document.body.classList.add('light'); }
+    themeBtn?.addEventListener('click',()=>{
+      document.body.classList.toggle('light');
+      localStorage.setItem('pref-theme', document.body.classList.contains('light') ? 'light' : 'dark');
+    });
+
+    // Active link on scroll
+    const links = Array.from(document.querySelectorAll('.nav-links a'));
+    const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const setActive = () => {
+      const y = window.scrollY + 120;
+      let current = links[0];
+      sections.forEach((sec, i) => {
+        const top = sec.offsetTop; const bottom = top + sec.offsetHeight;
+        if(y >= top && y < bottom) current = links[i];
+      });
+      links.forEach(l=>l.classList.remove('active')); current?.classList.add('active');
+    };
+    window.addEventListener('scroll', setActive); setActive();
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script></body>
+</html>
